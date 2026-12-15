@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — an ASCII Roguelike</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>When the Mountain Calls</h1>
+    <p class="sub">An ASCII roguelike of nine regions, one @, and a pass that changes behind you.</p>
+  </header>
+
+  <section id="layout">
+    <div id="map-wrap">
+      <pre id="map" aria-label="ASCII map of the current region"></pre>
+      <div id="overlay" hidden>
+        <h2 id="overlay-title"></h2>
+        <p id="overlay-text"></p>
+        <button id="again" type="button">Climb again (Enter)</button>
+      </div>
+    </div>
+
+    <aside id="panel">
+      <div class="card quest">
+        <h2 id="quest-title">Quest</h2>
+        <p id="quest-text"></p>
+        <p class="clue" id="clue-text"></p>
+      </div>
+      <div class="card">
+        <h2>Adventurer</h2>
+        <ul class="stats">
+          <li><span>Seed</span><strong id="seed"></strong></li>
+          <li><span>Region</span><strong id="region"></strong></li>
+          <li><span>Health</span><strong id="hp"></strong></li>
+          <li><span>Stamina</span><strong id="stamina"></strong></li>
+          <li><span>Rations</span><strong id="rations"></strong></li>
+          <li><span>Turn</span><strong id="turn"></strong></li>
+        </ul>
+        <div class="bar"><div id="hp-bar"></div></div>
+      </div>
+      <div class="card">
+        <h2>Gear</h2>
+        <ul id="gear" class="gear"></ul>
+      </div>
+      <div class="card choice" id="choice-card">
+        <h2>Encounter — choose</h2>
+        <p id="choice-text">No foe is close. Move with the arrow keys or WASD (QEZC for diagonals).</p>
+        <ol id="choices">
+          <li><kbd>1</kbd> Strike — sure damage, foe strikes back</li>
+          <li><kbd>2</kbd> Shove — push it toward hazard or high ground</li>
+          <li><kbd>3</kbd> Brace — halve its telegraphed blow, regain stamina</li>
+          <li><kbd>4</kbd> Eat a ration — heal, but the foe still acts</li>
+        </ol>
+      </div>
+      <div class="card log-card">
+        <h2>Trail log</h2>
+        <ul id="log"></ul>
+      </div>
+    </aside>
+  </section>
+
+  <footer>
+    <p><strong>Keys:</strong> arrows / WASD / QEZC move one turn · <kbd>1–4</kbd> encounter choice ·
+    <kbd>.</kbd> wait · <kbd>g</kbd> check the ground (gear is taken by stepping on it) · <kbd>n</kbd> new seed · Death ends the run.
+    Cross all nine regions, settle the quest, then return through the changed pass to the gate <kbd>G</kbd>.</p>
+    <p id="status" role="status" aria-live="polite"></p>
+  </footer>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
